@@ -278,6 +278,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:3
 .cards .card:nth-child(4n+4) .num{color:var(--brand-red-dark)}
 .chip[aria-pressed="true"]{box-shadow:inset 0 -4px 0 var(--brand-blue)}
 .measure{box-shadow:10px 10px 0 var(--brand-blue-dark)}
+.wa-form{display:grid;gap:10px}
+.wa-email{width:100%;font:inherit;font-size:1rem;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.wa-email:focus{border-color:var(--brand-blue-dark);outline:none;box-shadow:4px 4px 0 var(--brand-yellow)}
+.wa-submit,.wa-next,.wa-copy{width:100%;justify-content:center}
+.wa-error{color:var(--brand-red-dark) !important;font-weight:600;margin:0 !important}
+.wa-code{font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:.18em;text-align:center;color:var(--ink);background:var(--brand-yellow-pale);border:2px dashed var(--brand-yellow-dark);border-radius:14px;padding:14px;margin:14px 0}
+.wa-code-note{margin-bottom:16px !important}
+.wa-copy{margin-top:10px}
+.wa-terms{font-size:.74rem !important;margin:12px 0 0 !important;line-height:1.5}
 
 /* === Conversion hooks + extra motion (WhatsApp popup/float, mobile bar, progress) === */
 .scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:400;pointer-events:none;

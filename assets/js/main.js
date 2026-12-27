@@ -151,10 +151,26 @@
   popup.setAttribute("aria-label", "Chat with X3V on WhatsApp");
   popup.innerHTML =
     '<button class="wa-close" aria-label="Close popup">&times;</button>' +
-    '<p class="wa-popup-kick">Calicut businesses</p>' +
-    "<h3>Your growth, measured.</h3>" +
-    "<p>Get a free 20-minute measurement call. Tell us your business and goal — we reply during working hours with an honest plan.</p>" +
-    '<a class="btn btn--accent wa-cta" href="' + waHref + '" target="_blank" rel="noopener">Chat on WhatsApp <span class="arr" aria-hidden="true">→</span></a>';
+    '<div class="wa-step-form">' +
+      '<p class="wa-popup-kick">Limited offer · Calicut businesses</p>' +
+      "<h3>Get 10% off your first project</h3>" +
+      "<p>Share your email and we will give you a discount code for WhatsApp.</p>" +
+      '<form class="wa-form" novalidate>' +
+        '<label class="sr-only" for="wa-email">Your email address</label>' +
+        '<input class="wa-email" id="wa-email" type="email" required placeholder="Your email address" autocomplete="email">' +
+        '<p class="wa-error" role="alert" hidden>Please enter a valid email address.</p>' +
+        '<button class="btn btn--accent wa-submit" type="submit">Get My 10% Code</button>' +
+      "</form>" +
+      '<p class="wa-terms">10% off your first service engagement. One code per business. No spam — we reply on WhatsApp during working hours.</p>' +
+    "</div>" +
+    '<div class="wa-step-code" hidden>' +
+      '<p class="wa-popup-kick">Your code is ready</p>' +
+      "<h3>Use code at booking</h3>" +
+      '<div class="wa-code">X3V10</div>' +
+      '<p class="wa-code-note">Tap Next and send the WhatsApp message — your email and code are included automatically.</p>' +
+      '<a class="btn btn--accent wa-next wa-cta" href="' + waHref + '" target="_blank" rel="noopener">Next: Claim on WhatsApp <span class="arr" aria-hidden="true">→</span></a>' +
+      '<button type="button" class="btn btn--ghost wa-copy">Copy code</button>' +
+    "</div>";
   document.body.appendChild(popup);
 
   var mobileBar = document.createElement("nav");
@@ -174,6 +190,48 @@
   }
   popup.querySelector(".wa-close").addEventListener("click", dismissPopup);
   popup.querySelector(".wa-cta").addEventListener("click", dismissPopup);
+
+  /* Email -> 10% code (X3V10) -> WhatsApp claim */
+  var waForm = popup.querySelector(".wa-form");
+  var waStepForm = popup.querySelector(".wa-step-form");
+  var waStepCode = popup.querySelector(".wa-step-code");
+  var waEmail = popup.querySelector(".wa-email");
+  var waError = popup.querySelector(".wa-error");
+  var waNext = popup.querySelector(".wa-next");
+  function setWaHref(email) {
+    var msg = "Hi X3V, I claimed 10% off on your website. Code: X3V10. My email: " + email + ". Please share details.";
+    waNext.setAttribute("href", "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg));
+  }
+  var savedEmail = "";
+  try { savedEmail = window.sessionStorage.getItem("x3v_wa_email") || ""; } catch (e) { savedEmail = ""; }
+  if (savedEmail && waStepForm && waStepCode) {
+    waStepForm.hidden = true;
+    waStepCode.hidden = false;
+    setWaHref(savedEmail);
+  }
+  if (waForm) {
+    waForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = waEmail.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        waError.hidden = false;
+        waEmail.focus();
+        return;
+      }
+      waError.hidden = true;
+      try { window.sessionStorage.setItem("x3v_wa_email", email); } catch (err) { /* private mode */ }
+      setWaHref(email);
+      waStepForm.hidden = true;
+      waStepCode.hidden = false;
+    });
+  }
+  var copyBtn = popup.querySelector(".wa-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard) { navigator.clipboard.writeText("X3V10"); }
+      copyBtn.textContent = "Copied X3V10 ✓";
+    });
+  }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") dismissPopup(); });
 
   var startTime = Date.now();
