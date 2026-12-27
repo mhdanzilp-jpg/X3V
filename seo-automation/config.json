@@ -1,0 +1,34 @@
+{
+  "siteName": "X3V",
+  "domain": "https://x3v.vercel.app",
+  "legacyDomains": ["https://x3v.studio", "http://x3v.studio"],
+  "defaultOgImage": "/assets/images/og-x3v.jpg",
+  "blogDir": "blog",
+  "contact": {
+    "email": "x3v@gmail.com",
+    "phoneDisplay": "+91 86060 68133",
+    "whatsappNumber": "918921748518",
+    "whatsappDisplay": "+91 89217 48518"
+  },
+  "gsc": {
+    "siteUrl": "https://x3v.vercel.app/",
+    "propertyType": "url-prefix",
+    "verificationToken": "JCdiB2gbfpnOvjH6fRZ1RdMKN50ZN9iyhfAbGZF2X8A",
+    "verificationNote": "DNS TXT verification is impossible for x3v.vercel.app (Vercel owns the vercel.app DNS zone). Use a URL-prefix property verified by HTML meta tag. If GSC shows a different token for the HTML-tag method, replace verificationToken with that value and re-run fix.ps1 -Apply.",
+    "credentialsFile": "seo-automation/credentials.json"
+  },
+  "ga4": {
+    "measurementId": "",
+    "propertyId": ""
+  },
+  "ai": {
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "autoPublish": true,
+    "maxArticlesPerRun": 1
+  },
+  "indexNow": {
+    "enabled": true
+  }
+}

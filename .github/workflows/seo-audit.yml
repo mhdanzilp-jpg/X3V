@@ -1,0 +1,31 @@
+name: SEO Audit (weekly)
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC (08:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate sitemap and check for drift
+        shell: pwsh
+        run: |
+          ./seo-automation/scripts/update-sitemap.ps1
+          git diff --exit-code -- sitemap.xml robots.txt
+      - name: Run technical SEO audit
+        shell: pwsh
+        run: ./seo-automation/scripts/audit.ps1
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-${{ github.run_id }}
+          path: seo-automation/reports/
+          retention-days: 30

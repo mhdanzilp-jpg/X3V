@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/digital-strategy", "destination": "/services/", "permanent": true },
+    { "source": "/digital-strategy/", "destination": "/services/", "permanent": true },
+    { "source": "/presentation-design", "destination": "/branding/", "permanent": true },
+    { "source": "/presentation-design/", "destination": "/branding/", "permanent": true }
+  ]
+}

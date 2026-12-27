@@ -1,0 +1,15 @@
+# Secrets — never commit
+seo-automation/credentials.json
+seo-automation/.env*
+.env
+.env.*
+
+# Generated locally / in CI artifacts
+seo-automation/reports/*
+!seo-automation/reports/.gitkeep
+seo-automation/drafts/
+seo-automation/state/
+
+# OS noise
+.DS_Store
+Thumbs.db

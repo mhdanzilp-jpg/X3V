@@ -1,0 +1,103 @@
+# X3V SEO Automation
+
+Fully automated SEO for the X3V static site: technical audit, on-page fixes, sitemap,
+Search Console / GA4 reporting, and AI-generated blog publishing on a schedule.
+PowerShell scripts (run on Windows today; same scripts run in GitHub Actions on Linux)
+plus three scheduled GitHub Actions workflows. This folder is excluded from the
+Vercel deployment via `../.vercelignore` and is git-ignored where it holds secrets/reports.
+
+## Layout
+
+```text
+seo-automation/
+  config.json              # domain, GSC/GA4 ids, AI settings, contact details
+  topics.json              # article queue (first queued topic is taken next)
+  templates/               # article + blog index HTML templates
+  scripts/
+    lib.ps1                # shared helpers (pages, config, UTF-8, Google auth)
+    audit.ps1              # technical audit -> reports/audit-*.{md,json}
+    fix.ps1                # idempotent fixes (-Apply to write; default dry-run)
+    update-sitemap.ps1     # regenerate sitemap.xml + robots.txt line
+    new-article.ps1        # AI article generation, or -BodyFile import, -> blog/
+    publish.ps1            # sitemap + audit + IndexNow + GSC sitemap submit + git commit/push
+    gsc-report.ps1         # Search Console + GA4 report -> reports/gsc-*.{md,json}
+    run-all.ps1            # master orchestrator
+  reports/                 # generated reports (git-ignored)
+  drafts/                  # unpublished scaffolds/drafts (git-ignored)
+../.github/workflows/      # seo-audit.yml, seo-publish.yml, seo-gsc-report.yml
+../vercel.json             # redirects for /digital-strategy/ and /presentation-design/
+```
+
+## One-time setup (required for autonomy)
+
+Automation runs in GitHub Actions, so the site must live in a GitHub repo connected to Vercel:
+
+1. Install Git, then from the `x3v/` folder: `git init`, `git add .`, commit, push to a new GitHub repo (see site README).
+2. Vercel: import that repo (or connect the existing `x3v` project to it). Deploy.
+   Note: the currently live site is an older codebase — deploying this repo replaces it.
+3. GitHub repo secrets (Settings -> Secrets and variables -> Actions):
+   - `OPENAI_API_KEY` — enables autonomous AI article publishing (any OpenAI-compatible key; set `OPENAI_BASE_URL` repo variable if using another provider, and `ai.model`/`ai.baseUrl` in `config.json`).
+   - `GOOGLE_SERVICE_ACCOUNT_JSON` — enables GSC sitemap submit + weekly reports (see below).
+4. Search Console verification (see next section), then done — workflows run on schedule:
+   audit Mondays, articles Mondays + Thursdays, GSC report Sundays (UTC).
+
+## Search Console verification for x3v.vercel.app
+
+`x3v.vercel.app` is a subdomain of `vercel.app`, whose DNS zone belongs to Vercel.
+A DNS TXT record therefore **cannot** be added for it by anyone except Vercel.
+Use a **URL-prefix property** (`https://x3v.vercel.app/`) instead. Two methods are armed in code:
+
+- **HTML file (ready now):** `../googled6682db07b8e6101.html` sits at the site root with the
+  exact content Google expects. After deploying, select "HTML file" in GSC and click VERIFY.
+  Leave the file in place permanently (it is excluded from audit/sitemap automatically).
+- **HTML tag:** the homepage already carries
+  `<meta name="google-site-verification" content="...">` from `config.json` (`gsc.verificationToken`).
+  If the token shown under GSC's "HTML tag" method differs, paste that token into
+  `config.json`, re-run `fix.ps1 -Apply`, redeploy, then VERIFY.
+
+DNS TXT verification becomes possible only for a domain you own (e.g. `x3v.studio` at its
+registrar, once purchased and connected in Vercel) — switch `domain` in `config.json` then,
+re-run `fix.ps1 -Apply` + `update-sitemap.ps1`, and add the TXT record at the registrar.
+
+## Google credentials (service account)
+
+1. Google Cloud: enable **Search Console API** (+ **Analytics Data API** for GA4 reports).
+2. Create a service account + JSON key; save locally as `seo-automation/credentials.json`
+   (git-ignored — never commit) and/or as the `GOOGLE_SERVICE_ACCOUNT_JSON` GitHub secret.
+3. Search Console: Settings -> Users and permissions -> add the service-account email (Restricted).
+4. GA4 (optional): add the same email as Viewer; set `ga4.propertyId` (`properties/123...`) in `config.json`.
+   For pageview tracking set `ga4.measurementId` (`G-...`) — `fix.ps1 -Apply` then injects the
+   gtag snippet into every page and the templates.
+
+`gsc-report.ps1`/`publish.ps1` sign requests with the service-account key and need
+PowerShell 7+ locally (GitHub Actions provides it); on Windows PowerShell 5.1 they degrade
+gracefully with instructions.
+
+## Local usage (Windows, no installs needed)
+
+```powershell
+cd x3v
+powershell -ExecutionPolicy Bypass -File seo-automation/scripts/audit.ps1          # audit only
+powershell -ExecutionPolicy Bypass -File seo-automation/scripts/fix.ps1            # dry-run fixes
+powershell -ExecutionPolicy Bypass -File seo-automation/scripts/fix.ps1 -Apply     # apply fixes
+powershell -ExecutionPolicy Bypass -File seo-automation/scripts/run-all.ps1 -Fix -NewArticle -Publish
+powershell -ExecutionPolicy Bypass -File seo-automation/scripts/run-all.ps1 -GscReport
+```
+
+Article generation modes: `-FromQueue` (next topic, AI), `-Topic "..."` (AI one-off),
+`-BodyFile body.html -Title ... -MetaDescription ...` (import written content).
+Without an API key and without `-BodyFile`, a scaffold is saved under `drafts/` only.
+Set `ai.autoPublish: false` in `config.json` to make AI articles land in `drafts/` for review.
+
+Local scheduling alternative (if not using GitHub Actions): Windows Task Scheduler with
+`powershell -ExecutionPolicy Bypass -File ...\run-all.ps1 -Fix -Publish` weekly.
+
+## Fresh redesign (2026-12-27, branch `redesign`)
+
+This automation now ships with the fresh "Bespoke Atelier" redesign (see `../DESIGN.md`) targeting
+**custom marketing services in Calicut**: dedicated money page `/custom-marketing-services-calicut/`,
+service-area Organization schema (no fake office address), home/services/service/blog pages in the new
+design system, and this automation's templates rebuilt to match. Domain remains
+`https://x3v.vercel.app`; Search Console is verified for that URL-prefix property (HTML-file method,
+file live on `main` since commit `39a7558`). Deploy flow: push `redesign` branch -> Vercel preview ->
+approve -> merge/push `main`.

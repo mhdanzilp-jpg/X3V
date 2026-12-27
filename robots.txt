@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /seo-automation/
+
+Sitemap: https://x3v.vercel.app/sitemap.xml

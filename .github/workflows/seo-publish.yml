@@ -1,0 +1,42 @@
+name: SEO Publish Article (autonomous)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4" # Mondays + Thursdays 06:00 UTC (11:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check AI key is configured
+        id: keycheck
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::OPENAI_API_KEY secret is not set - skipping article generation (sitemap/audit/publish still run)."
+          fi
+      - name: Generate article from topic queue
+        if: steps.keycheck.outputs.has_key == 'true'
+        shell: pwsh
+        run: ./seo-automation/scripts/new-article.ps1 -FromQueue
+      - name: Publish (sitemap, audit, IndexNow, GSC submit, commit + push)
+        shell: pwsh
+        run: ./seo-automation/scripts/publish.ps1 -Push
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-publish-${{ github.run_id }}
+          path: seo-automation/reports/
+          retention-days: 30

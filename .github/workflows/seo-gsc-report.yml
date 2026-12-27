@@ -1,0 +1,35 @@
+name: Search Console Report (weekly)
+
+on:
+  schedule:
+    - cron: "0 4 * * 0" # Sundays 04:00 UTC (09:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gsc-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write service-account credentials (if configured)
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICE_ACCOUNT_JSON" > seo-automation/credentials.json
+          else
+            echo "::warning::GOOGLE_SERVICE_ACCOUNT_JSON secret not set - report will contain setup instructions only."
+          fi
+      - name: Generate GSC / GA4 report
+        shell: pwsh
+        run: ./seo-automation/scripts/gsc-report.ps1
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsc-report-${{ github.run_id }}
+          path: seo-automation/reports/
+          retention-days: 90

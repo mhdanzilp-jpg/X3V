@@ -1,0 +1,96 @@
+{
+    "topics":  [
+                   {
+                       "topic":  "Custom marketing services in Calicut: what measured-to-fit really means for local businesses",
+                       "keyword":  "custom marketing services in Calicut",
+                       "category":  "Custom Marketing",
+                       "internalLinks":  [
+                                             "/custom-marketing-services-calicut/",
+                                             "/services/",
+                                             "/contact/"
+                                         ],
+                       "status":  "published",
+                       "slug":  "custom-marketing-in-calicut-measured-to-fit",
+                       "date":  "2026-12-27"
+                   },
+                   {
+                       "topic":  "Technical SEO explained: a practical guide for business websites",
+                       "keyword":  "technical SEO",
+                       "category":  "SEO",
+                       "internalLinks":  [
+                                             "/seo/",
+                                             "/website-development/",
+                                             "/services/"
+                                         ],
+                       "status":  "published",
+                       "slug":  "technical-seo-explained-a-guide-for-business-websites",
+                       "date":  "2026-12-27"
+                   },
+                   {
+                       "topic":  "Digital marketing cost in Calicut: what goes into a custom quote",
+                       "keyword":  "digital marketing cost Calicut",
+                       "category":  "Custom Marketing",
+                       "internalLinks":  [
+                                             "/custom-marketing-services-calicut/",
+                                             "/performance-marketing/",
+                                             "/contact/"
+                                         ],
+                       "status":  "queued"
+                   },
+                   {
+                       "topic":  "How to choose a marketing partner in Calicut: questions to ask before you pay",
+                       "keyword":  "best marketing agency Calicut choosing",
+                       "category":  "Custom Marketing",
+                       "internalLinks":  [
+                                             "/custom-marketing-services-calicut/",
+                                             "/about/",
+                                             "/contact/"
+                                         ],
+                       "status":  "queued"
+                   },
+                   {
+                       "topic":  "Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter",
+                       "keyword":  "local SEO Calicut",
+                       "category":  "SEO",
+                       "internalLinks":  [
+                                             "/seo/",
+                                             "/custom-marketing-services-calicut/",
+                                             "/website-development/"
+                                         ],
+                       "status":  "queued"
+                   },
+                   {
+                       "topic":  "Website development in Calicut: custom build vs template, honestly compared",
+                       "keyword":  "website development Calicut",
+                       "category":  "Website Development",
+                       "internalLinks":  [
+                                             "/website-development/",
+                                             "/custom-marketing-services-calicut/",
+                                             "/contact/"
+                                         ],
+                       "status":  "queued"
+                   },
+                   {
+                       "topic":  "Social media marketing for Calicut retailers: a rhythm that brings enquiries, not just likes",
+                       "keyword":  "social media marketing Calicut",
+                       "category":  "Social Media",
+                       "internalLinks":  [
+                                             "/social-media-management/",
+                                             "/performance-marketing/",
+                                             "/branding/"
+                                         ],
+                       "status":  "queued"
+                   },
+                   {
+                       "topic":  "Performance marketing basics: set the goal and tracking before spending on ads",
+                       "keyword":  "performance marketing basics",
+                       "category":  "Performance Marketing",
+                       "internalLinks":  [
+                                             "/performance-marketing/",
+                                             "/custom-marketing-services-calicut/",
+                                             "/seo/"
+                                         ],
+                       "status":  "queued"
+                   }
+               ]
+}

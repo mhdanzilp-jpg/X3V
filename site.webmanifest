@@ -1,0 +1,14 @@
+{
+  "name": "X3V — Explore 3 Visions. Scale in Digital.",
+  "short_name": "X3V",
+  "description": "X3V is an independent digital solutions studio offering website development, SEO, performance marketing, branding, presentations and custom digital solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090C",
+  "theme_color": "#08090C",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
