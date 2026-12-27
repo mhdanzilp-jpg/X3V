@@ -184,7 +184,15 @@
 
   var dismissed = false;
   try { dismissed = !!window.sessionStorage.getItem("x3v_wa_dismissed"); } catch (e) { dismissed = false; }
+  /* Popup opens at most 2 times per browser (persistent), then never again. */
+  function getPopupCount() {
+    try { return parseInt(window.localStorage.getItem("x3v_wa_popup_count") || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  function incrPopupCount() {
+    try { window.localStorage.setItem("x3v_wa_popup_count", String(getPopupCount() + 1)); } catch (e) { /* private mode */ }
+  }
   function dismissPopup() {
+    dismissed = true;
     popup.classList.remove("show");
     try { window.sessionStorage.setItem("x3v_wa_dismissed", "1"); } catch (e) { /* private mode */ }
   }
@@ -243,7 +251,12 @@
     progress.style.width = pct + "%";
     if (st > 320) { mobileBar.classList.add("show"); }
     if (!dismissed && !popup.classList.contains("show") && pct >= 35 && Date.now() - startTime > 8000) {
-      popup.classList.add("show");
+      if (getPopupCount() < 2) {
+        incrPopupCount();
+        popup.classList.add("show");
+      } else {
+        dismissed = true; /* 2 opens used up - never show again in this browser */
+      }
     }
     ticking = false;
   }
