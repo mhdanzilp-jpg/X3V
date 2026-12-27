@@ -35,7 +35,9 @@
                                              "/performance-marketing/",
                                              "/contact/"
                                          ],
-                       "status":  "queued"
+                       "status":  "published",
+                       "slug":  "digital-marketing-cost-in-calicut-explained",
+                       "date":  "2026-12-27"
                    },
                    {
                        "topic":  "How to choose a marketing partner in Calicut: questions to ask before you pay",
@@ -46,7 +48,9 @@
                                              "/about/",
                                              "/contact/"
                                          ],
-                       "status":  "queued"
+                       "status":  "published",
+                       "slug":  "how-to-choose-a-marketing-partner-in-calicut",
+                       "date":  "2026-12-27"
                    },
                    {
                        "topic":  "Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter",

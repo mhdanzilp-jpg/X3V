@@ -123,6 +123,77 @@
     });
   }
 
+  /* Scroll progress bar */
+  var progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
+  /* WhatsApp float + popup + mobile sticky bar (conversion hooks) */
+  var WA_NUM = "918921748518";
+  var waMsg = "Hi X3V, I saw your website. I need custom marketing services in Calicut for my business. Please suggest a plan.";
+  var waHref = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(waMsg);
+  var waSvg = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 00-8.48 15.06L2.5 21.5l4.56-1.04A9.9 9.9 0 1012.04 2zm0 1.8a8.1 8.1 0 017.02 12.18l-.2.34.64 2.34-2.4-.62-.32.18A8.1 8.1 0 1112.04 3.8zm-3.36 4.07c-.2 0-.52.07-.8.37-.28.3-1.06 1.03-1.06 2.52s1.08 2.93 1.23 3.13c.15.2 2.1 3.35 5.18 4.56 2.56-1.01 3.08.8 3.64.75.56-.05 1.8-.73 2.06-1.44.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.6-.35-.3-.16-1.28-.47-2.44-1.5-.9-.8-1.5-1.8-1.68-2.1-.18-.3-.02-.46.13-.61.13-.13.3-.36.45-.54.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.54-.08-.16-.68-1.64-.94-2.25-.24-.58-.5-.5-.68-.5z"/></svg>';
+
+  var floatBtn = document.createElement("a");
+  floatBtn.className = "wa-float";
+  floatBtn.href = waHref;
+  floatBtn.target = "_blank";
+  floatBtn.rel = "noopener";
+  floatBtn.setAttribute("aria-label", "Chat with X3V on WhatsApp");
+  floatBtn.innerHTML = waSvg + '<span class="wa-float-label">Chat with us</span>';
+  document.body.appendChild(floatBtn);
+
+  var popup = document.createElement("div");
+  popup.className = "wa-popup";
+  popup.id = "wa-popup";
+  popup.setAttribute("role", "complementary");
+  popup.setAttribute("aria-label", "Chat with X3V on WhatsApp");
+  popup.innerHTML =
+    '<button class="wa-close" aria-label="Close popup">&times;</button>' +
+    '<p class="wa-popup-kick">Calicut businesses</p>' +
+    "<h3>Your growth, measured.</h3>" +
+    "<p>Get a free 20-minute measurement call. Tell us your business and goal — we reply during working hours with an honest plan.</p>" +
+    '<a class="btn btn--accent wa-cta" href="' + waHref + '" target="_blank" rel="noopener">Chat on WhatsApp <span class="arr" aria-hidden="true">→</span></a>';
+  document.body.appendChild(popup);
+
+  var mobileBar = document.createElement("nav");
+  mobileBar.className = "mobile-cta";
+  mobileBar.setAttribute("aria-label", "Quick contact");
+  mobileBar.innerHTML =
+    '<a href="tel:+918606068133">Call</a>' +
+    '<a class="mc-wa" href="' + waHref + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '<a href="/contact/">Get My Plan</a>';
+  document.body.appendChild(mobileBar);
+
+  var dismissed = false;
+  try { dismissed = !!window.sessionStorage.getItem("x3v_wa_dismissed"); } catch (e) { dismissed = false; }
+  function dismissPopup() {
+    popup.classList.remove("show");
+    try { window.sessionStorage.setItem("x3v_wa_dismissed", "1"); } catch (e) { /* private mode */ }
+  }
+  popup.querySelector(".wa-close").addEventListener("click", dismissPopup);
+  popup.querySelector(".wa-cta").addEventListener("click", dismissPopup);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dismissPopup(); });
+
+  var startTime = Date.now();
+  var ticking = false;
+  function onScrollHooks() {
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? (st / h) * 100 : 0;
+    progress.style.width = pct + "%";
+    if (st > 320) { mobileBar.classList.add("show"); }
+    if (!dismissed && !popup.classList.contains("show") && pct >= 35 && Date.now() - startTime > 8000) {
+      popup.classList.add("show");
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScrollHooks); }
+  }, { passive: true });
+  onScrollHooks();
+
   /* Footer year */
   var yr = document.getElementById("year");
   if (yr) yr.textContent = new Date().getFullYear();

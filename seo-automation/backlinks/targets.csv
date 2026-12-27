@@ -1,0 +1,14 @@
+target,type,domain,action,status,date,notes
+Google Business Profile,citation,google.com,"Create service-area listing (owner login, guided)",todo,,
+Justdial,citation,justdial.com,"Add business listing with NAP block",todo,,
+Sulekha,citation,sulekha.com,"Add listing Kozhikode",todo,,
+IndiaMART,citation,indiamart.com,"Seller listing - digital marketing services",todo,,
+Clutch,profile,clutch.co,"Company profile (no fake reviews)",todo,,
+Bark,profile,bark.com,"Professional profile - Calicut",todo,,
+TradeIndia,citation,tradeindia.com,"B2B listing if applicable",todo,,
+ExportersIndia,citation,exportersindia.com,"B2B listing if applicable",todo,,
+Kerala Chamber / KCCI,association,kcci.example,"Check membership/listing eligibility first",todo,,Replace with official chamber URL found via search - do not guess
+Startup Kerala,community,startupkerala.example,"Community/resource listing if eligible",todo,,Verify official URL via search
+Kozhikode business blogs,guestpost,kerala-business-blogs,"Pitch local SEO / cost guide topics (2-3/week)",todo,,
+Client & vendor partner pages,partner,own-network,"Ask permissioned partners to list X3V as digital partner",todo,,Real relationships only
+Journalist queries,digital-pr,press,"Respond to expert queries with quotable input",todo,,
