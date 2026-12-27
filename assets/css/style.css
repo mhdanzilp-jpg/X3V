@@ -2,7 +2,12 @@
 :root{
   --paper:#F6F1E7; --paper-2:#EDE4D3; --ink:#16211B; --deep:#0F1A14; --deep-2:#16241B;
   --muted:#5C665F; --line:rgba(22,33,27,.16); --line-light:rgba(246,241,231,.18);
-  --accent:#D98E04; --accent-deep:#B57602; --leaf:#1E7A4C; --light:#F6F1E7; --light-muted:#B9C4BB;
+  /* Brand hues (user-supplied) + darker/lighter variants */
+  --brand-blue:#4285F4; --brand-blue-dark:#185ABC; --brand-blue-light:#8AB4F8; --brand-blue-pale:#E8F0FE;
+  --brand-red:#EA4335; --brand-red-dark:#C5221F; --brand-red-light:#F28B82; --brand-red-pale:#FCE8E6;
+  --brand-yellow:#FBBC04; --brand-yellow-dark:#B06000; --brand-yellow-light:#FDD663; --brand-yellow-pale:#FEF7E0;
+  --brand-green:#34A853; --brand-green-dark:#188038; --brand-green-light:#81C995; --brand-green-pale:#E6F4EA;
+  --accent:#FBBC04; --accent-deep:#185ABC; --leaf:#34A853; --light:#F6F1E7; --light-muted:#B9C4BB;
   --radius:14px; --ease:cubic-bezier(.22,1,.36,1);
   --font-display:"Sora",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
 }
@@ -248,3 +253,28 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.08;letter-spacing:-.02
 .article-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .article-meta .pill{border-color:var(--line);color:var(--muted)}
 .article-meta .pill strong{color:var(--ink)}
+
+/* === Brand hues application (blue #4285F4 · red #EA4335 · green #34A853 · yellow #FBBC04) === */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:300;pointer-events:none;
+  background:linear-gradient(90deg,var(--brand-blue) 0 25%,var(--brand-yellow) 25% 50%,var(--brand-green) 50% 75%,var(--brand-red) 75% 100%)}
+.eyebrow::before{background:linear-gradient(90deg,var(--brand-blue) 0 25%,var(--brand-yellow) 25% 50%,var(--brand-green) 50% 75%,var(--brand-red) 75% 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(560px 360px at 88% 8%,rgba(66,133,244,.20),transparent 65%),
+             radial-gradient(520px 340px at 6% 92%,rgba(52,168,83,.16),transparent 65%),
+             radial-gradient(420px 280px at 55% 110%,rgba(234,67,53,.10),transparent 65%)}
+.hero h1 .hl{background:linear-gradient(transparent 64%,rgba(251,188,4,.38) 64%)}
+.tape-fill{background:linear-gradient(90deg,var(--brand-blue) 0 25%,var(--brand-yellow) 25% 50%,var(--brand-green) 50% 75%,var(--brand-red) 75% 100%)}
+.meter-fill{background:linear-gradient(90deg,var(--brand-blue) 0 25%,var(--brand-yellow) 25% 50%,var(--brand-green) 50% 75%,var(--brand-red) 75% 100%)}
+.btn--accent:hover{background:var(--brand-yellow-light)}
+:focus-visible{outline-color:var(--brand-blue-dark)}
+/* 3-Visions cycle: blue -> yellow(dark for text) -> green -> red */
+.svc-list .svc-row:nth-child(4n+1) .svc-num{color:var(--brand-blue-dark)}
+.svc-list .svc-row:nth-child(4n+2) .svc-num{color:var(--brand-yellow-dark)}
+.svc-list .svc-row:nth-child(4n+3) .svc-num{color:var(--brand-green-dark)}
+.svc-list .svc-row:nth-child(4n+4) .svc-num{color:var(--brand-red-dark)}
+.cards .card:nth-child(4n+1) .num{color:var(--brand-blue-dark)}
+.cards .card:nth-child(4n+2) .num{color:var(--brand-yellow-dark)}
+.cards .card:nth-child(4n+3) .num{color:var(--brand-green-dark)}
+.cards .card:nth-child(4n+4) .num{color:var(--brand-red-dark)}
+.chip[aria-pressed="true"]{box-shadow:inset 0 -4px 0 var(--brand-blue)}
+.measure{box-shadow:10px 10px 0 var(--brand-blue-dark)}

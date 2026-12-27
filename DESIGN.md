@@ -16,7 +16,7 @@
 - Screenshot frame: dark hero, huge "Measured to fit Calicut businesses." headline, tape graphic mid-fill.
 
 ## Art direction
-- Palette: Paper #F6F1E7 (ground), Paper-2 #EDE4D3, Ink #16211B (text/dark ground), Deep #0F1A14 (dark sections), Mut muted #5C665F, Line rgba(22,33,27,.14), Turmeric #D98E04 (accent, large/decorative + dark-bg text), Leaf #1E7A4C (success/secondary).
+- Palette: Paper #F6F1E7 (ground), Paper-2 #EDE4D3, Ink #16211B (text/dark ground), Deep #0F1A14 (dark sections), Muted #5C665F, Line rgba(22,33,27,.16). Brand hues (user-supplied, added 2026-12-27): Blue #4285F4 (dark #185ABC for text, light #8AB4F8, pale #E8F0FE), Red #EA4335 (dark #C5221F, light #F28B82, pale #FCE8E6), Yellow #FBBC04 (dark #B06000, light #FDD663, pale #FEF7E0) = primary accent/buttons/tape, Green #34A853 (dark #188038, light #81C995, pale #E6F4EA). Application: 4-segment brand bar (top of site), eyebrow ticks, tape/meter gradients, service-row and card numbers cycle blue→yellow→green→red (3-Visions coding), hero hue glows on dark. Text on paper uses dark variants for AA contrast.
 - Type: Sora (display/UI, 600-800, tight tracking) + Inter (body 400/500/600). Fluid display scale clamp().
 - Grid: 1240px container, 24px gutters, 12-col feel via split rows; section rhythm alternates paper/dark/paper-2.
 - Shape: 14px card radius, 999px pills/chips. One radius rule.
