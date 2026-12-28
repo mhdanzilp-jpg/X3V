@@ -1,25 +1,23 @@
 {
-    "period":  "2026-12",
-    "periodLabel":  "month-to-date",
-    "generated":  "2026-12-28T18:14:34.4123389+05:30",
-    "domain":  "https://x3v.vercel.app",
-    "sitemapUrls":  20,
-    "pagesAudited":  21,
-    "critical":  0,
-    "warnings":  0,
-    "articlesPublishedTotal":  4,
-    "articlesPublishedPeriod":  4,
-    "topicsQueued":  4,
-    "gscConfigured":  false,
-    "gscClicks":  0,
-    "gscImpressions":  0,
-    "pendingFixes":  1,
-    "actions":  [
-                    "Technical health is clean - maintain weekly audits and fix warnings as they appear.",
-                    "ACTION REQUIRED (one-time): configure GOOGLE_SERVICE_ACCOUNT_JSON + verify the GSC property, so monthly reports include real clicks/impressions/CTR/position. See seo-automation/README.md \u0027Google credentials\u0027.",
-                    "Set ga4.measurementId in config.json to enable traffic/conversion tracking in reports.",
-                    "Email delivery is OFF: set reporting.sendEmail=true (+ GitHub mail secrets/vars) to receive this report by email every month-end. Until then it is committed to the repo and uploaded as a workflow artifact.",
-                    "Publish next queued article(s) - 4 topic(s) in queue, next: \u0027Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter\u0027.",
-                    "Apply pending on-page fixes: run fix.ps1 -Apply, review the diff, commit and deploy."
-                ]
+  "period": "2026-12",
+  "periodLabel": "month-to-date",
+  "generated": "2026-12-28T14:10:42.7073076+00:00",
+  "domain": "https://x3v.vercel.app",
+  "sitemapUrls": 20,
+  "pagesAudited": 21,
+  "critical": 0,
+  "warnings": 0,
+  "articlesPublishedTotal": 4,
+  "articlesPublishedPeriod": 4,
+  "topicsQueued": 4,
+  "gscConfigured": false,
+  "gscClicks": 0,
+  "gscImpressions": 0,
+  "pendingFixes": 0,
+  "actions": [
+    "Technical health is clean - maintain weekly audits and fix warnings as they appear.",
+    "ACTION REQUIRED (one-time): configure GOOGLE_SERVICE_ACCOUNT_JSON + verify the GSC property, so monthly reports include real clicks/impressions/CTR/position. See seo-automation/README.md 'Google credentials'.",
+    "Set ga4.measurementId in config.json to enable traffic/conversion tracking in reports.",
+    "Publish next queued article(s) - 4 topic(s) in queue, next: 'Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter'."
+  ]
 }
