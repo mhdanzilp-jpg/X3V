@@ -14,7 +14,8 @@ jobs:
     timeout-minutes: 15
     env:
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+      # Accept either secret name: MAIL_PASSWORD (recommended) or SMTP_PASS (legacy)
+      MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD || secrets.SMTP_PASS }}
       REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
       MAIL_FROM: ${{ vars.MAIL_FROM }}
       MAIL_SERVER: ${{ vars.MAIL_SERVER }}
@@ -60,17 +61,20 @@ jobs:
           $cfg = Get-Content seo-automation/config.json -Raw -Encoding UTF8 | ConvertFrom-Json
           $to = if ($env:REPORT_EMAIL_TO) { $env:REPORT_EMAIL_TO } elseif ($cfg.reporting.recipientEmail) { $cfg.reporting.recipientEmail } else { '' }
           $from = if ($env:MAIL_FROM) { $env:MAIL_FROM } else { $env:MAIL_USERNAME }
+          # Gmail defaults: if username is a gmail.com address, server/port are implied
+          $server = $env:MAIL_SERVER
+          if (-not $server -and $env:MAIL_USERNAME -match '@gmail\.com$') { $server = 'smtp.gmail.com' }
           $missing = @()
           if (-not $to) { $missing += 'recipient (set vars.REPORT_EMAIL_TO or config.json reporting.recipientEmail)' }
-          if (-not $env:MAIL_SERVER) { $missing += 'vars.MAIL_SERVER (e.g. smtp.gmail.com)' }
+          if (-not $server) { $missing += 'vars.MAIL_SERVER (e.g. smtp.gmail.com)' }
           if (-not $from) { $missing += 'vars.MAIL_FROM or vars.MAIL_USERNAME' }
-          if (-not $env:MAIL_PASSWORD) { $missing += 'secrets.MAIL_PASSWORD (Gmail App Password / SMTP password)' }
+          if (-not $env:MAIL_PASSWORD) { $missing += 'secret MAIL_PASSWORD or SMTP_PASS (Gmail App Password / SMTP password)' }
           $report = Get-ChildItem seo-automation/reports/monthly/monthly-*.md | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $ready = ($missing.Count -eq 0 -and $report) -and ($cfg.reporting.sendEmail -or $env:REPORT_EMAIL_TO)
           "ready=$ready" >> $env:GITHUB_OUTPUT
           "to=$to" >> $env:GITHUB_OUTPUT
           "from=$from" >> $env:GITHUB_OUTPUT
-          "server=$env:MAIL_SERVER" >> $env:GITHUB_OUTPUT
+          "server=$server" >> $env:GITHUB_OUTPUT
           "port=$(if ($env:MAIL_PORT) { $env:MAIL_PORT } else { '587' })" >> $env:GITHUB_OUTPUT
           "username=$env:MAIL_USERNAME" >> $env:GITHUB_OUTPUT
           if ($report) {
@@ -88,7 +92,7 @@ jobs:
           server_address: ${{ steps.mailcfg.outputs.server }}
           server_port: ${{ steps.mailcfg.outputs.port }}
           username: ${{ steps.mailcfg.outputs.username }}
-          password: ${{ secrets.MAIL_PASSWORD }}
+          password: ${{ secrets.MAIL_PASSWORD || secrets.SMTP_PASS }}
           from: ${{ steps.mailcfg.outputs.from }}
           to: ${{ steps.mailcfg.outputs.to }}
           subject: "X3V SEO Monthly Executive Report - ${{ steps.mailcfg.outputs.period }}"

@@ -117,10 +117,13 @@ mail is configured:
 
 1. Set the recipient: GitHub var `REPORT_EMAIL_TO` (or `reporting.recipientEmail` in
    `config.json`) and set `reporting.sendEmail: true` in `config.json`.
-2. Set GitHub vars `MAIL_SERVER` (e.g. `smtp.gmail.com`), `MAIL_PORT` (`587`),
-   `MAIL_USERNAME`, `MAIL_FROM`.
-3. Add secret `MAIL_PASSWORD` — for Gmail use an **App Password** (Google Account →
-   Security → App passwords; requires 2-Step Verification), never the account password.
+   (X3V current: recipient `x3v@gmail.com`, `sendEmail: true` — already committed.)
+2. Set GitHub var `MAIL_USERNAME` (the sending Gmail address). `MAIL_SERVER` defaults
+   to `smtp.gmail.com` and port to `587` for gmail.com usernames; set `MAIL_SERVER` /
+   `MAIL_PORT` / `MAIL_FROM` vars only for non-Gmail SMTP.
+3. Add secret `MAIL_PASSWORD` (the workflow also accepts the legacy name `SMTP_PASS`) —
+   for Gmail use an **App Password** (Google Account → Security → App passwords;
+   requires 2-Step Verification), never the account password.
 4. Until configured, the job still succeeds: the report is in the repo + workflow
    artifact, and the run log lists exactly what is missing.
 
