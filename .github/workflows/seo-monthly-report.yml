@@ -16,6 +16,8 @@ jobs:
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
       # Accept either secret name: MAIL_PASSWORD (recommended) or SMTP_PASS (legacy)
       MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD || secrets.SMTP_PASS }}
+      # Username may be a var (MAIL_USERNAME) or a secret (SMTP_USER)
+      SMTP_USER: ${{ secrets.SMTP_USER }}
       REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
       MAIL_FROM: ${{ vars.MAIL_FROM }}
       MAIL_SERVER: ${{ vars.MAIL_SERVER }}
@@ -60,14 +62,15 @@ jobs:
         run: |
           $cfg = Get-Content seo-automation/config.json -Raw -Encoding UTF8 | ConvertFrom-Json
           $to = if ($env:REPORT_EMAIL_TO) { $env:REPORT_EMAIL_TO } elseif ($cfg.reporting.recipientEmail) { $cfg.reporting.recipientEmail } else { '' }
-          $from = if ($env:MAIL_FROM) { $env:MAIL_FROM } else { $env:MAIL_USERNAME }
+          $mailUser = if ($env:MAIL_USERNAME) { $env:MAIL_USERNAME } elseif ($env:SMTP_USER) { $env:SMTP_USER } else { '' }
+          $from = if ($env:MAIL_FROM) { $env:MAIL_FROM } else { $mailUser }
           # Gmail defaults: if username is a gmail.com address, server/port are implied
           $server = $env:MAIL_SERVER
-          if (-not $server -and $env:MAIL_USERNAME -match '@gmail\.com$') { $server = 'smtp.gmail.com' }
+          if (-not $server -and $mailUser -match '@gmail\.com$') { $server = 'smtp.gmail.com' }
           $missing = @()
           if (-not $to) { $missing += 'recipient (set vars.REPORT_EMAIL_TO or config.json reporting.recipientEmail)' }
           if (-not $server) { $missing += 'vars.MAIL_SERVER (e.g. smtp.gmail.com)' }
-          if (-not $from) { $missing += 'vars.MAIL_FROM or vars.MAIL_USERNAME' }
+          if (-not $from) { $missing += 'vars.MAIL_USERNAME or secret SMTP_USER (sending Gmail address)' }
           if (-not $env:MAIL_PASSWORD) { $missing += 'secret MAIL_PASSWORD or SMTP_PASS (Gmail App Password / SMTP password)' }
           $report = Get-ChildItem seo-automation/reports/monthly/monthly-*.md | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $ready = ($missing.Count -eq 0 -and $report) -and ($cfg.reporting.sendEmail -or $env:REPORT_EMAIL_TO)
@@ -76,7 +79,7 @@ jobs:
           "from=$from" >> $env:GITHUB_OUTPUT
           "server=$server" >> $env:GITHUB_OUTPUT
           "port=$(if ($env:MAIL_PORT) { $env:MAIL_PORT } else { '587' })" >> $env:GITHUB_OUTPUT
-          "username=$env:MAIL_USERNAME" >> $env:GITHUB_OUTPUT
+          "username=$mailUser" >> $env:GITHUB_OUTPUT
           if ($report) {
             "report_path=$($report.FullName)" >> $env:GITHUB_OUTPUT
             "period=$($report.BaseName -replace '^monthly-','')" >> $env:GITHUB_OUTPUT
