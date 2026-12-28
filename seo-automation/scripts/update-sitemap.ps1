@@ -14,12 +14,29 @@ function Get-PriorityFreq([string]$Url) {
     return @('0.8', 'monthly')
 }
 
+# Existing sitemap lastmod values, kept as fallback for pages that have no git
+# history yet (brand-new uncommitted page / non-git copy). Keeps regeneration
+# stable instead of bumping dates on every run.
+$existingLastMod = @{}
+$sitemapPathEarly = Join-Path $script:SiteRoot 'sitemap.xml'
+if (Test-Path $sitemapPathEarly) {
+    $sx = Read-FileUtf8 $sitemapPathEarly
+    foreach ($m in [regex]::Matches($sx, '<loc>(.*?)</loc><lastmod>(.*?)</lastmod>')) {
+        $existingLastMod[$m.Groups[1].Value] = $m.Groups[2].Value
+    }
+}
+
 $pages = Get-SitePages | Where-Object { -not $_.Is404 }
 $urls = @()
 foreach ($p in $pages) {
     $pf = Get-PriorityFreq $p.UrlPath
     $loc = $domain + $p.UrlPath
-    $lastmod = $p.LastMod.ToString('yyyy-MM-dd')
+    # lastmod resolution: git commit date (deterministic, CI-safe) ->
+    # existing sitemap value -> file time (only for genuinely new pages).
+    $gitDate = Get-GitLastModDate $p.RelPath
+    if ($gitDate) { $lastmod = $gitDate.ToString('yyyy-MM-dd') }
+    elseif ($existingLastMod.ContainsKey($loc)) { $lastmod = $existingLastMod[$loc] }
+    else { $lastmod = $p.LastMod.ToString('yyyy-MM-dd') }
     $urls += "  <url><loc>$loc</loc><lastmod>$lastmod</lastmod><changefreq>$($pf[1])</changefreq><priority>$($pf[0])</priority></url>"
 }
 $xml = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n" + ($urls -join "`n") + "`n</urlset>`n"

@@ -7,7 +7,8 @@ param(
     [switch]$NewArticle,
     [switch]$Publish,
     [switch]$Push,
-    [switch]$GscReport
+    [switch]$GscReport,
+    [switch]$MonthlyReport
 )
 $here = $PSScriptRoot
 if ($Fix) { Write-Output '=== FIX ==='; & (Join-Path $here 'fix.ps1') -Apply }
@@ -18,4 +19,5 @@ Write-Output '=== AUDIT ==='
 if ($NewArticle) { Write-Output '=== NEW ARTICLE ==='; & (Join-Path $here 'new-article.ps1') -FromQueue }
 if ($Publish) { Write-Output '=== PUBLISH ==='; & (Join-Path $here 'publish.ps1') -Push:$Push }
 if ($GscReport) { Write-Output '=== GSC REPORT ==='; & (Join-Path $here 'gsc-report.ps1') }
+if ($MonthlyReport) { Write-Output '=== MONTHLY EXECUTIVE REPORT ==='; & (Join-Path $here 'monthly-report.ps1') }
 Write-Output 'Done. Reports are in seo-automation/reports/'

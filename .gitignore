@@ -7,6 +7,11 @@ seo-automation/.env*
 # Generated locally / in CI artifacts
 seo-automation/reports/*
 !seo-automation/reports/.gitkeep
+# Monthly executive reports ARE committed (audit trail + month-over-month trend)
+!seo-automation/reports/monthly/
+seo-automation/reports/monthly/*
+!seo-automation/reports/monthly/monthly-*.md
+!seo-automation/reports/monthly/monthly-*.json
 seo-automation/drafts/
 seo-automation/state/
 

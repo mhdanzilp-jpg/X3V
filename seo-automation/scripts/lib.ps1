@@ -29,6 +29,26 @@ function ConvertTo-Slug([string]$Text) {
     return $s
 }
 
+# Deterministic "last modified" for a page = date of the last git commit that
+# touched it. Identical on a dev machine and in CI. (File LastWriteTime is NOT
+# usable: a fresh CI checkout stamps every file with the run date, which made
+# sitemap <lastmod> churn daily and broke the audit drift check.)
+$script:GitLastModCache = @{}
+function Get-GitLastModDate([string]$RelPath) {
+    if ($script:GitLastModCache.ContainsKey($RelPath)) { return $script:GitLastModCache[$RelPath] }
+    $d = $null
+    if ((Test-Path (Join-Path $script:SiteRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        try {
+            $out = git -C $script:SiteRoot log -1 --format=%cs -- $RelPath 2>$null
+            if ($out -and ($out.Trim() -match '^\d{4}-\d{2}-\d{2}$')) {
+                $d = [datetime]::ParseExact($out.Trim(), 'yyyy-MM-dd', $null)
+            }
+        } catch { $d = $null }
+    }
+    $script:GitLastModCache[$RelPath] = $d
+    return $d
+}
+
 function Get-SitePages {
     # All deployable HTML pages under site root, excluding scratch/automation folders.
     $exclude = @('_tmp', 'seo-automation', '.git', 'node_modules', '.github')

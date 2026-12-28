@@ -1,0 +1,5 @@
+# Generated files must stay LF everywhere, or Windows checkouts show false
+# sitemap/robots "drift" against CI (Linux) output.
+sitemap.xml text eol=lf
+robots.txt text eol=lf
+seo-automation/reports/monthly/*.md text eol=lf

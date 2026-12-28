@@ -14,11 +14,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: sitemap lastmod = per-file git commit date
       - name: Regenerate sitemap and check for drift
         shell: pwsh
         run: |
           ./seo-automation/scripts/update-sitemap.ps1
-          git diff --exit-code -- sitemap.xml robots.txt
+          $drift = git status --porcelain -- sitemap.xml robots.txt
+          if ($drift) {
+            Write-Output "::error::Sitemap/robots drift detected - a page changed without regenerating the sitemap. Re-run update-sitemap.ps1 and commit:"
+            Write-Output $drift
+            git diff -- sitemap.xml robots.txt
+            exit 1
+          }
+          Write-Output "No sitemap drift."
       - name: Run technical SEO audit
         shell: pwsh
         run: ./seo-automation/scripts/audit.ps1

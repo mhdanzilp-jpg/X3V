@@ -1,0 +1,106 @@
+name: SEO Monthly Executive Report
+
+on:
+  schedule:
+    - cron: "30 3 1 * *" # 1st of month, 03:30 UTC (09:00 IST) - previous month's report
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the monthly report back for trend/audit trail
+
+jobs:
+  monthly-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+      REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
+      MAIL_FROM: ${{ vars.MAIL_FROM }}
+      MAIL_SERVER: ${{ vars.MAIL_SERVER }}
+      MAIL_PORT: ${{ vars.MAIL_PORT }}
+      MAIL_USERNAME: ${{ vars.MAIL_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: sitemap lastmod = per-file git commit date
+      - name: Write service-account credentials (if configured)
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICE_ACCOUNT_JSON" > seo-automation/credentials.json
+          else
+            echo "::warning::GOOGLE_SERVICE_ACCOUNT_JSON secret not set - report Search Console section will say 'not configured'."
+          fi
+      - name: Generate monthly executive report
+        shell: pwsh
+        run: ./seo-automation/scripts/monthly-report.ps1
+      - name: Commit report back to repo (trend + audit trail)
+        shell: pwsh
+        run: |
+          git config user.email 'seo-bot@users.noreply.github.com'
+          git config user.name 'X3V SEO Bot'
+          git add -- 'seo-automation/reports/monthly/*.md' 'seo-automation/reports/monthly/*.json'
+          $staged = git status --porcelain -- seo-automation/reports/monthly/
+          if ($staged) {
+            git commit -m "SEO monthly executive report $(Get-Date -Format 'yyyy-MM')"
+            git push
+            Write-Output "Monthly report committed and pushed."
+          } else { Write-Output "No new monthly report files to commit." }
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-monthly-report-${{ github.run_id }}
+          path: seo-automation/reports/
+          retention-days: 365
+      - name: Resolve email settings
+        id: mailcfg
+        shell: pwsh
+        run: |
+          $cfg = Get-Content seo-automation/config.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $to = if ($env:REPORT_EMAIL_TO) { $env:REPORT_EMAIL_TO } elseif ($cfg.reporting.recipientEmail) { $cfg.reporting.recipientEmail } else { '' }
+          $from = if ($env:MAIL_FROM) { $env:MAIL_FROM } else { $env:MAIL_USERNAME }
+          $missing = @()
+          if (-not $to) { $missing += 'recipient (set vars.REPORT_EMAIL_TO or config.json reporting.recipientEmail)' }
+          if (-not $env:MAIL_SERVER) { $missing += 'vars.MAIL_SERVER (e.g. smtp.gmail.com)' }
+          if (-not $from) { $missing += 'vars.MAIL_FROM or vars.MAIL_USERNAME' }
+          if (-not $env:MAIL_PASSWORD) { $missing += 'secrets.MAIL_PASSWORD (Gmail App Password / SMTP password)' }
+          $report = Get-ChildItem seo-automation/reports/monthly/monthly-*.md | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $ready = ($missing.Count -eq 0 -and $report) -and ($cfg.reporting.sendEmail -or $env:REPORT_EMAIL_TO)
+          "ready=$ready" >> $env:GITHUB_OUTPUT
+          "to=$to" >> $env:GITHUB_OUTPUT
+          "from=$from" >> $env:GITHUB_OUTPUT
+          "server=$env:MAIL_SERVER" >> $env:GITHUB_OUTPUT
+          "port=$(if ($env:MAIL_PORT) { $env:MAIL_PORT } else { '587' })" >> $env:GITHUB_OUTPUT
+          "username=$env:MAIL_USERNAME" >> $env:GITHUB_OUTPUT
+          if ($report) {
+            "report_path=$($report.FullName)" >> $env:GITHUB_OUTPUT
+            "period=$($report.BaseName -replace '^monthly-','')" >> $env:GITHUB_OUTPUT
+          }
+          if (-not $ready) {
+            Write-Output "::warning::Monthly report email NOT sent. Missing: $($missing -join '; '). Report is committed to the repo + uploaded as artifact."
+            "### Monthly report email not configured`nMissing: $($missing -join '; ')`n" >> $env:GITHUB_STEP_SUMMARY
+          }
+      - name: Email monthly report
+        if: steps.mailcfg.outputs.ready == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ steps.mailcfg.outputs.server }}
+          server_port: ${{ steps.mailcfg.outputs.port }}
+          username: ${{ steps.mailcfg.outputs.username }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: ${{ steps.mailcfg.outputs.from }}
+          to: ${{ steps.mailcfg.outputs.to }}
+          subject: "X3V SEO Monthly Executive Report - ${{ steps.mailcfg.outputs.period }}"
+          body: |
+            Hello,
+
+            Attached is the X3V SEO Monthly Executive Report for ${{ steps.mailcfg.outputs.period }}
+            (technical health, search performance, content published, action items).
+
+            The same report is committed in the repo under seo-automation/reports/monthly/
+            and attached to this workflow run as an artifact.
+
+            - X3V SEO Automation (seo-monthly-report workflow)
+          attachments: ${{ steps.mailcfg.outputs.report_path }}
+          convert_markdown: false

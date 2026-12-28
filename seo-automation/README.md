@@ -21,10 +21,11 @@ seo-automation/
     new-article.ps1        # AI article generation, or -BodyFile import, -> blog/
     publish.ps1            # sitemap + audit + IndexNow + GSC sitemap submit + git commit/push
     gsc-report.ps1         # Search Console + GA4 report -> reports/gsc-*.{md,json}
+    monthly-report.ps1     # executive month-end report -> reports/monthly/monthly-YYYY-MM.{md,json}
     run-all.ps1            # master orchestrator
   reports/                 # generated reports (git-ignored)
   drafts/                  # unpublished scaffolds/drafts (git-ignored)
-../.github/workflows/      # seo-audit.yml, seo-publish.yml, seo-gsc-report.yml
+../.github/workflows/      # seo-audit.yml, seo-publish.yml, seo-gsc-report.yml, seo-monthly-report.yml
 ../vercel.json             # redirects for /digital-strategy/ and /presentation-design/
 ```
 
@@ -91,6 +92,39 @@ Set `ai.autoPublish: false` in `config.json` to make AI articles land in `drafts
 
 Local scheduling alternative (if not using GitHub Actions): Windows Task Scheduler with
 `powershell -ExecutionPolicy Bypass -File ...\run-all.ps1 -Fix -Publish` weekly.
+
+## Sitemap lastmod & the weekly audit drift check (fixed 2026-12-28)
+
+`<lastmod>` is now the **git commit date of the last commit that touched each page**
+(`Get-GitLastModDate` in `lib.ps1`), falling back to the existing sitemap value, then
+file time for genuinely new pages. Previously it used raw file `LastWriteTime`: in CI
+every checkout stamps files with the run date, so the prestigious weekly "drift check"
+failed on every run while nothing had actually changed. All workflows now use
+`fetch-depth: 0` so per-file git history is available in CI. Drift now means a page
+really changed without regenerating `sitemap.xml`.
+
+## Monthly executive report + email (month-end)
+
+`scripts/monthly-report.ps1` runs a fresh audit (+ GSC/GA4 when credentials exist),
+then writes an executive report: KPI snapshot with month-over-month deltas, technical
+health, search performance, content published/queued, indexing status, and prioritised
+action items. Output: `reports/monthly/monthly-YYYY-MM.{md,json}` (committed back to
+the repo by the workflow — the one exception to the reports git-ignore).
+
+`.github/workflows/seo-monthly-report.yml` runs it on the **1st of every month**
+(previous month's report), commits it, uploads a 1-year artifact, and emails it when
+mail is configured:
+
+1. Set the recipient: GitHub var `REPORT_EMAIL_TO` (or `reporting.recipientEmail` in
+   `config.json`) and set `reporting.sendEmail: true` in `config.json`.
+2. Set GitHub vars `MAIL_SERVER` (e.g. `smtp.gmail.com`), `MAIL_PORT` (`587`),
+   `MAIL_USERNAME`, `MAIL_FROM`.
+3. Add secret `MAIL_PASSWORD` — for Gmail use an **App Password** (Google Account →
+   Security → App passwords; requires 2-Step Verification), never the account password.
+4. Until configured, the job still succeeds: the report is in the repo + workflow
+   artifact, and the run log lists exactly what is missing.
+
+Manual run: `powershell -ExecutionPolicy Bypass -File seo-automation/scripts/run-all.ps1 -MonthlyReport`
 
 ## Fresh redesign (2026-12-27, branch `redesign`)
 
