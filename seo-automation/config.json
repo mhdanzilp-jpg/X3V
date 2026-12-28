@@ -32,8 +32,8 @@
     "enabled": true
   },
   "reporting": {
-    "recipientEmail": "",
-    "sendEmail": false,
+    "recipientEmail": "x3v@gmail.com",
+    "sendEmail": true,
     "note": "Monthly executive report (seo-monthly-report.yml, 1st of each month). To enable email: set recipientEmail + sendEmail=true here (or GitHub vars REPORT_EMAIL_TO / MAIL_FROM / MAIL_SERVER / MAIL_PORT / MAIL_USERNAME) and add the MAIL_PASSWORD secret (Gmail App Password or SMTP password). Until then the report is committed to seo-automation/reports/monthly/ and uploaded as a workflow artifact."
   }
 }
