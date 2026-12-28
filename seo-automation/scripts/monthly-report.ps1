@@ -72,14 +72,14 @@ function Fmt-Delta([int]$Cur, $PrevVal) {
 $crit = if ($audit) { [int]$audit.critical } else { -1 }
 $warn = if ($audit) { [int]$audit.warnings } else { -1 }
 $actions = New-Object System.Collections.Generic.List[string]
-if ($crit -gt 0) { $actions.Add("Fix $crit CRITICAL technical issue(s) listed below before next month — these block clean indexing/UX.") }
-elseif ($crit -eq 0) { $actions.Add("Technical health is clean — maintain weekly audits and fix warnings as they appear.") }
+if ($crit -gt 0) { $actions.Add("Fix $crit CRITICAL technical issue(s) listed below before next month - these block clean indexing/UX.") }
+elseif ($crit -eq 0) { $actions.Add("Technical health is clean - maintain weekly audits and fix warnings as they appear.") }
 if ($warn -gt 0) { $actions.Add("Clear $warn warning(s) (titles, descriptions, schema, image alt text) to protect click-through rate.") }
 if (-not $gscConfigured) { $actions.Add("ACTION REQUIRED (one-time): configure GOOGLE_SERVICE_ACCOUNT_JSON + verify the GSC property, so monthly reports include real clicks/impressions/CTR/position. See seo-automation/README.md 'Google credentials'.") }
 if (-not $cfg.ga4.measurementId) { $actions.Add("Set ga4.measurementId in config.json to enable traffic/conversion tracking in reports.") }
 if ($cfg.reporting -and -not $cfg.reporting.sendEmail) { $actions.Add("Email delivery is OFF: set reporting.sendEmail=true (+ GitHub mail secrets/vars) to receive this report by email every month-end. Until then it is committed to the repo and uploaded as a workflow artifact.") }
-if ($queued.Count -gt 0) { $actions.Add("Publish next queued article(s) — $($queued.Count) topic(s) in queue, next: '$($queued[0].topic)'.") }
-else { $actions.Add("Topic queue is empty — add new target keywords/topics to topics.json (Calicut-led terms first).") }
+if ($queued.Count -gt 0) { $actions.Add("Publish next queued article(s) - $($queued.Count) topic(s) in queue, next: '$($queued[0].topic)'.") }
+else { $actions.Add("Topic queue is empty - add new target keywords/topics to topics.json (Calicut-led terms first).") }
 if ($fixChanges.Count -gt 0) { $actions.Add("Apply pending on-page fixes: run fix.ps1 -Apply, review the diff, commit and deploy.") }
 
 $recipient = ''
