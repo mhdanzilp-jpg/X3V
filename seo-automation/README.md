@@ -37,7 +37,7 @@ Automation runs in GitHub Actions, so the site must live in a GitHub repo connec
 2. Vercel: import that repo (or connect the existing `x3v` project to it). Deploy.
    Note: the currently live site is an older codebase — deploying this repo replaces it.
 3. GitHub repo secrets (Settings -> Secrets and variables -> Actions):
-   - `OPENAI_API_KEY` — enables autonomous AI article publishing (any OpenAI-compatible key; set `OPENAI_BASE_URL` repo variable if using another provider, and `ai.model`/`ai.baseUrl` in `config.json`).
+   - `OPENAI_API_KEY` — enables autonomous AI article publishing. Default provider is now **Groq free tier** (`ai.baseUrl`/`ai.model` in `config.json` = `api.groq.com/openai/v1` + `llama-3.3-70b-versatile`, OpenAI-compatible): create a free key at console.groq.com → API Keys, and paste it into this secret (name kept for compatibility). Or use any OpenAI-compatible key and set `ai.baseUrl`/`ai.model` accordingly.
    - `GOOGLE_SERVICE_ACCOUNT_JSON` — enables GSC sitemap submit + weekly reports (see below).
 4. Search Console verification (see next section), then done — workflows run on schedule:
    audit Mondays, articles Mon–Sat (needs `OPENAI_API_KEY`), GSC report Sundays (UTC),

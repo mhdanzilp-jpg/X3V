@@ -22,8 +22,9 @@
     "propertyId": ""
   },
   "ai": {
-    "baseUrl": "https://api.openai.com/v1",
-    "model": "gpt-4o-mini",
+    "baseUrl": "https://api.groq.com/openai/v1",
+    "model": "llama-3.3-70b-versatile",
+    "providerNote": "Free default: Groq (OpenAI-compatible, verified 2026-12-28). Paste a free Groq API key into the OPENAI_API_KEY GitHub secret (name kept for workflow compatibility). To use OpenAI instead: baseUrl https://api.openai.com/v1, model gpt-4o-mini.",
     "apiKeyEnv": "OPENAI_API_KEY",
     "autoPublish": true,
     "maxArticlesPerRun": 1
