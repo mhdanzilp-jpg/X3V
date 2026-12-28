@@ -12,3 +12,8 @@ Startup Kerala,community,startupkerala.example,"Community/resource listing if el
 Kozhikode business blogs,guestpost,kerala-business-blogs,"Pitch local SEO / cost guide topics (2-3/week)",todo,,
 Client & vendor partner pages,partner,own-network,"Ask permissioned partners to list X3V as digital partner",todo,,Real relationships only
 Journalist queries,digital-pr,press,"Respond to expert queries with quotable input",todo,,
+LinkedIn company page,profile,linkedin.com,"Complete company page; link website; weekly insight posts",todo,,Already referenced in site schema sameAs
+Instagram profile,profile,instagram.com,"Consistent @x3v.studio profile; website link in bio",todo,,Already referenced in site schema sameAs
+Kerala business blogs/newsletters,guestpost,kerala-business-blogs,"Pitch 1 practical guest article/month (local SEO basics; cost-guide summary)",todo,,Pitch topic + outline; link only if genuinely useful
+Best-agency Calicut listicles,digital-pr,listicles,"Earn honest inclusion with real work/proof; keep profiles accurate",todo,,No paid placement; no fake reviews
+Client/vendor partner pages,partner,own-network,"Publish client case/link pages with permission (BIMIT/Cogipod/Jibru class assets)",todo,,Real relationships only; reciprocity optional

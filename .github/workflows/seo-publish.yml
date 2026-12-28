@@ -2,7 +2,7 @@ name: SEO Publish Article (autonomous)
 
 on:
   schedule:
-    - cron: "0 6 * * 1,4" # Mondays + Thursdays 06:00 UTC (11:30 IST)
+    - cron: "0 6 * * 1-6" # Mondays-Saturdays 06:00 UTC (11:30 IST) - up to ~30 articles/month when OPENAI_API_KEY is set
   workflow_dispatch:
 
 permissions:

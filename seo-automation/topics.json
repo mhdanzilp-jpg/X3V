@@ -1,100 +1,418 @@
 {
-    "topics":  [
-                   {
-                       "topic":  "Custom marketing services in Calicut: what measured-to-fit really means for local businesses",
-                       "keyword":  "custom marketing services in Calicut",
-                       "category":  "Custom Marketing",
-                       "internalLinks":  [
-                                             "/custom-marketing-services-calicut/",
-                                             "/services/",
-                                             "/contact/"
-                                         ],
-                       "status":  "published",
-                       "slug":  "custom-marketing-in-calicut-measured-to-fit",
-                       "date":  "2026-12-27"
-                   },
-                   {
-                       "topic":  "Technical SEO explained: a practical guide for business websites",
-                       "keyword":  "technical SEO",
-                       "category":  "SEO",
-                       "internalLinks":  [
-                                             "/seo/",
-                                             "/website-development/",
-                                             "/services/"
-                                         ],
-                       "status":  "published",
-                       "slug":  "technical-seo-explained-a-guide-for-business-websites",
-                       "date":  "2026-12-27"
-                   },
-                   {
-                       "topic":  "Digital marketing cost in Calicut: what goes into a custom quote",
-                       "keyword":  "digital marketing cost Calicut",
-                       "category":  "Custom Marketing",
-                       "internalLinks":  [
-                                             "/custom-marketing-services-calicut/",
-                                             "/performance-marketing/",
-                                             "/contact/"
-                                         ],
-                       "status":  "published",
-                       "slug":  "digital-marketing-cost-in-calicut-explained",
-                       "date":  "2026-12-27"
-                   },
-                   {
-                       "topic":  "How to choose a marketing partner in Calicut: questions to ask before you pay",
-                       "keyword":  "best marketing agency Calicut choosing",
-                       "category":  "Custom Marketing",
-                       "internalLinks":  [
-                                             "/custom-marketing-services-calicut/",
-                                             "/about/",
-                                             "/contact/"
-                                         ],
-                       "status":  "published",
-                       "slug":  "how-to-choose-a-marketing-partner-in-calicut",
-                       "date":  "2026-12-27"
-                   },
-                   {
-                       "topic":  "Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter",
-                       "keyword":  "local SEO Calicut",
-                       "category":  "SEO",
-                       "internalLinks":  [
-                                             "/seo/",
-                                             "/custom-marketing-services-calicut/",
-                                             "/website-development/"
-                                         ],
-                       "status":  "queued"
-                   },
-                   {
-                       "topic":  "Website development in Calicut: custom build vs template, honestly compared",
-                       "keyword":  "website development Calicut",
-                       "category":  "Website Development",
-                       "internalLinks":  [
-                                             "/website-development/",
-                                             "/custom-marketing-services-calicut/",
-                                             "/contact/"
-                                         ],
-                       "status":  "queued"
-                   },
-                   {
-                       "topic":  "Social media marketing for Calicut retailers: a rhythm that brings enquiries, not just likes",
-                       "keyword":  "social media marketing Calicut",
-                       "category":  "Social Media",
-                       "internalLinks":  [
-                                             "/social-media-management/",
-                                             "/performance-marketing/",
-                                             "/branding/"
-                                         ],
-                       "status":  "queued"
-                   },
-                   {
-                       "topic":  "Performance marketing basics: set the goal and tracking before spending on ads",
-                       "keyword":  "performance marketing basics",
-                       "category":  "Performance Marketing",
-                       "internalLinks":  [
-                                             "/performance-marketing/",
-                                             "/custom-marketing-services-calicut/",
-                                             "/seo/"
-                                         ],
-                       "status":  "queued"
-                   }
-               ]
+    "topics": [
+        {
+            "topic": "Custom marketing services in Calicut: what measured-to-fit really means for local businesses",
+            "keyword": "custom marketing services in Calicut",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/services/",
+                "/contact/"
+            ],
+            "status": "published",
+            "slug": "custom-marketing-in-calicut-measured-to-fit",
+            "date": "2026-12-27"
+        },
+        {
+            "topic": "Technical SEO explained: a practical guide for business websites",
+            "keyword": "technical SEO",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/website-development/",
+                "/services/"
+            ],
+            "status": "published",
+            "slug": "technical-seo-explained-a-guide-for-business-websites",
+            "date": "2026-12-27"
+        },
+        {
+            "topic": "Digital marketing cost in Calicut: what goes into a custom quote",
+            "keyword": "digital marketing cost Calicut",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/performance-marketing/",
+                "/contact/"
+            ],
+            "status": "published",
+            "slug": "digital-marketing-cost-in-calicut-explained",
+            "date": "2026-12-27"
+        },
+        {
+            "topic": "How to choose a marketing partner in Calicut: questions to ask before you pay",
+            "keyword": "best marketing agency Calicut choosing",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/about/",
+                "/contact/"
+            ],
+            "status": "published",
+            "slug": "how-to-choose-a-marketing-partner-in-calicut",
+            "date": "2026-12-27"
+        },
+        {
+            "topic": "Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter",
+            "keyword": "local SEO Calicut",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/custom-marketing-services-calicut/",
+                "/website-development/"
+            ],
+            "status": "published",
+            "slug": "local-seo-calicut-shops-clinics-institutes",
+            "date": "2026-12-28"
+        },
+        {
+            "topic": "Website development in Calicut: custom build vs template, honestly compared",
+            "keyword": "website development Calicut",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/services/",
+                "/contact/"
+            ],
+            "status": "published",
+            "slug": "website-development-calicut-custom-vs-template",
+            "date": "2026-12-28"
+        },
+        {
+            "topic": "Social media marketing for Calicut retailers: a rhythm that brings enquiries, not just likes",
+            "keyword": "social media marketing Calicut",
+            "category": "Social Media",
+            "internalLinks": [
+                "/social-media-management/",
+                "/branding/",
+                "/seo/"
+            ],
+            "status": "published",
+            "slug": "social-media-marketing-calicut-retailers",
+            "date": "2026-12-28"
+        },
+        {
+            "topic": "Performance marketing basics: set the goal and tracking before spending on ads",
+            "keyword": "performance marketing basics",
+            "category": "Performance Marketing",
+            "internalLinks": [
+                "/performance-marketing/",
+                "/custom-marketing-services-calicut/",
+                "/seo/"
+            ],
+            "status": "published",
+            "slug": "performance-marketing-basics-calicut",
+            "date": "2026-12-28"
+        },
+        {
+            "topic": "Google Business Profile checklist for Calicut shops",
+            "keyword": "Google Business Profile Calicut",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/custom-marketing-services-calicut/",
+                "/blog/local-seo-calicut-shops-clinics-institutes/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "How to get more Google reviews in Calicut (without fake reviews)",
+            "keyword": "Google reviews Calicut",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Near-me searches in Kozhikode: what customers actually type",
+            "keyword": "near me searches Kozhikode",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/blog/local-seo-calicut-shops-clinics-institutes/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Local SEO for clinics in Calicut: appointments from Google Maps",
+            "keyword": "clinic local SEO Calicut",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/website-development/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Malayalam search in Calicut: the customers your English-only site misses",
+            "keyword": "Malayalam search Calicut",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "How much does a website cost in Calicut in 2027?",
+            "keyword": "website cost Calicut",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/blog/website-development-calicut-custom-vs-template/",
+                "/services/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Website speed checklist for Kerala businesses",
+            "keyword": "website speed Kerala",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/seo/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "WhatsApp enquiry buttons: making a Calicut website convert",
+            "keyword": "WhatsApp button website",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/social-media-management/",
+                "/contact/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "E-commerce for Calicut retailers: an honest starter checklist",
+            "keyword": "ecommerce Calicut",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/services/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Five signs your business website needs a rebuild",
+            "keyword": "website redesign Calicut",
+            "category": "Website Development",
+            "internalLinks": [
+                "/website-development/",
+                "/blog/website-development-calicut-custom-vs-template/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "SEO cost in Kerala: what Rs 15,000-35,000 a month really buys",
+            "keyword": "SEO cost Kerala",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/blog/digital-marketing-cost-in-calicut-explained/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "How long does SEO take for a Calicut business?",
+            "keyword": "SEO timeline Kerala",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/blog/technical-seo-explained-a-guide-for-business-websites/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Technical SEO basics every Kerala business owner should know",
+            "keyword": "technical SEO basics",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/blog/technical-seo-explained-a-guide-for-business-websites/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Keyword research for Calicut businesses: Calicut vs Kozhikode",
+            "keyword": "keyword research local",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/blog/local-seo-calicut-shops-clinics-institutes/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "SEO for hospitals and clinics in Kozhikode",
+            "keyword": "healthcare SEO Kozhikode",
+            "category": "SEO",
+            "internalLinks": [
+                "/seo/",
+                "/website-development/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Instagram reels for Calicut shops: a simple weekly plan",
+            "keyword": "Instagram marketing Calicut",
+            "category": "Social Media",
+            "internalLinks": [
+                "/social-media-management/",
+                "/blog/social-media-marketing-calicut-retailers/",
+                "/branding/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "WhatsApp marketing for Kerala retailers that does not annoy",
+            "keyword": "WhatsApp marketing Kerala",
+            "category": "Social Media",
+            "internalLinks": [
+                "/social-media-management/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "A one-month social media calendar for a Calicut retailer",
+            "keyword": "social media calendar retail",
+            "category": "Social Media",
+            "internalLinks": [
+                "/social-media-management/",
+                "/blog/social-media-marketing-calicut-retailers/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Facebook vs Instagram ads for Kozhikode businesses",
+            "keyword": "Meta ads Kozhikode",
+            "category": "Social Media",
+            "internalLinks": [
+                "/social-media-management/",
+                "/performance-marketing/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Personal branding for Calicut founders and consultants",
+            "keyword": "personal branding Kerala",
+            "category": "Social Media",
+            "internalLinks": [
+                "/branding/",
+                "/social-media-management/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Google Ads vs Meta Ads for Calicut lead generation",
+            "keyword": "Google vs Meta ads Calicut",
+            "category": "Performance Marketing",
+            "internalLinks": [
+                "/performance-marketing/",
+                "/blog/performance-marketing-basics-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Ad budget basics: what a Calicut business should spend first",
+            "keyword": "ad budget Kerala",
+            "category": "Performance Marketing",
+            "internalLinks": [
+                "/performance-marketing/",
+                "/blog/digital-marketing-cost-in-calicut-explained/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Landing pages that convert: seven essentials for Kerala businesses",
+            "keyword": "landing page conversion",
+            "category": "Performance Marketing",
+            "internalLinks": [
+                "/performance-marketing/",
+                "/website-development/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Measuring ad ROI: calls, WhatsApp enquiries and sales",
+            "keyword": "ad tracking ROI",
+            "category": "Performance Marketing",
+            "internalLinks": [
+                "/performance-marketing/",
+                "/seo/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Logo and brand identity cost in Calicut",
+            "keyword": "branding cost Calicut",
+            "category": "Branding",
+            "internalLinks": [
+                "/branding/",
+                "/services/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Rebranding a legacy Calicut business without losing regulars",
+            "keyword": "rebranding Kerala",
+            "category": "Branding",
+            "internalLinks": [
+                "/branding/",
+                "/custom-marketing-services-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "From SM Street to online: a retail digital playbook for Malabar",
+            "keyword": "retail marketing Malabar",
+            "category": "Branding",
+            "internalLinks": [
+                "/branding/",
+                "/social-media-management/",
+                "/blog/social-media-marketing-calicut-retailers/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Best digital marketing agency in Calicut: how to compare honestly",
+            "keyword": "best digital marketing agency Calicut",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/blog/how-to-choose-a-marketing-partner-in-calicut/",
+                "/services/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Agency vs freelancer in Kerala: cost, control and continuity",
+            "keyword": "agency vs freelancer Kerala",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/blog/how-to-choose-a-marketing-partner-in-calicut/"
+            ],
+            "status": "queued"
+        },
+        {
+            "topic": "Marketing for Malabar businesses selling to the Gulf",
+            "keyword": "Gulf marketing Kerala",
+            "category": "Custom Marketing",
+            "internalLinks": [
+                "/custom-marketing-services-calicut/",
+                "/performance-marketing/",
+                "/seo/"
+            ],
+            "status": "queued"
+        }
+    ]
 }

@@ -20,6 +20,15 @@ or fake reviews (all penalised by Google and useless long-term).
 - Service area: Calicut, Kozhikode district, Kerala (remote-first studio)
 - Short description: Independent digital solutions studio offering custom marketing services in Calicut: websites, SEO, performance marketing, social media and branding, measured to fit each business.
 
+## Quick-win sequence (first 4 weeks, owner-assisted)
+
+Week 1: Google Business Profile (service-area, both Calicut/Kozhikode service areas,
+real photos, services listed). Week 2: Justdial + Sulekha with the exact NAP block.
+Week 3: Clutch + Bark profiles; LinkedIn/Instagram consistency check. Week 4: first
+guest-post pitch + ask permissioned partners (clients/vendors) for a digital-partner
+mention. Logins/accounts are created by the business owner — never share credentials
+in chat or commit them; record only status/dates in `targets.csv`.
+
 ## Phase 1 — Citations & profiles (accounts you create, ~1/week)
 Work through `targets.csv` rows marked `citation`: Justdial, Sulekha, IndiaMART,
 Clutch, Bark, TradeIndia, ExportersIndia and similar Kerala/India directories.

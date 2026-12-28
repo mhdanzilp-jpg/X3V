@@ -141,7 +141,7 @@ else { $md += "- Queue empty - add topics to `seo-automation/topics.json`.`n" }
 $md += "`n## Indexing`n`n"
 $md += "- Sitemap: $domain/sitemap.xml ($sitemapUrls URLs), advertised in robots.txt.`n"
 $md += "- Publishing pipeline pings IndexNow and (when credentials exist) submits the sitemap via the Search Console API on every publish.`n"
-$md += "- Weekly technical audit: Mondays 03:00 UTC. AI articles: Mondays + Thursdays (when OPENAI_API_KEY secret is set).`n"
+$md += "- Weekly technical audit: Mondays 03:00 UTC. AI articles: Mondays-Saturdays (when OPENAI_API_KEY secret is set).`n"
 
 $md += "`n## Action items for next period`n`n"
 $i = 1

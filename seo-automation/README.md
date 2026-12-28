@@ -40,7 +40,8 @@ Automation runs in GitHub Actions, so the site must live in a GitHub repo connec
    - `OPENAI_API_KEY` — enables autonomous AI article publishing (any OpenAI-compatible key; set `OPENAI_BASE_URL` repo variable if using another provider, and `ai.model`/`ai.baseUrl` in `config.json`).
    - `GOOGLE_SERVICE_ACCOUNT_JSON` — enables GSC sitemap submit + weekly reports (see below).
 4. Search Console verification (see next section), then done — workflows run on schedule:
-   audit Mondays, articles Mondays + Thursdays, GSC report Sundays (UTC).
+   audit Mondays, articles Mon–Sat (needs `OPENAI_API_KEY`), GSC report Sundays (UTC),
+   monthly executive report + email on the 1st (see below).
 
 ## Search Console verification for x3v.vercel.app
 
