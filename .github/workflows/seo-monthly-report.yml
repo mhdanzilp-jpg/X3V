@@ -55,7 +55,7 @@ jobs:
         with:
           name: seo-monthly-report-${{ github.run_id }}
           path: seo-automation/reports/
-          retention-days: 365
+          retention-days: 90
       - name: Resolve email settings
         id: mailcfg
         shell: pwsh
