@@ -1,15 +1,15 @@
 {
   "period": "2026-12",
-  "periodLabel": "month-to-date",
-  "generated": "2026-12-28T14:29:05.0191566+00:00",
+  "periodLabel": "full month",
+  "generated": "2027-01-01T11:38:00.1357346+00:00",
   "domain": "https://x3v.vercel.app",
-  "sitemapUrls": 20,
-  "pagesAudited": 21,
+  "sitemapUrls": 24,
+  "pagesAudited": 25,
   "critical": 0,
   "warnings": 0,
-  "articlesPublishedTotal": 4,
-  "articlesPublishedPeriod": 4,
-  "topicsQueued": 4,
+  "articlesPublishedTotal": 8,
+  "articlesPublishedPeriod": 8,
+  "topicsQueued": 30,
   "gscConfigured": false,
   "gscClicks": 0,
   "gscImpressions": 0,
@@ -18,6 +18,6 @@
     "Technical health is clean - maintain weekly audits and fix warnings as they appear.",
     "ACTION REQUIRED (one-time): configure GOOGLE_SERVICE_ACCOUNT_JSON + verify the GSC property, so monthly reports include real clicks/impressions/CTR/position. See seo-automation/README.md 'Google credentials'.",
     "Set ga4.measurementId in config.json to enable traffic/conversion tracking in reports.",
-    "Publish next queued article(s) - 4 topic(s) in queue, next: 'Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter'."
+    "Publish next queued article(s) - 30 topic(s) in queue, next: 'Google Business Profile checklist for Calicut shops'."
   ]
 }

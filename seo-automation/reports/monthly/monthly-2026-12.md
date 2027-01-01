@@ -1,27 +1,27 @@
 # X3V SEO Executive Report - December 2026
 
-Period: 2026-12 (month-to-date) | Generated: 2026-12-28 14:29 | Domain: https://x3v.vercel.app
+Period: 2026-12 (full month) | Generated: 2027-01-01 11:38 | Domain: https://x3v.vercel.app
 Prepared for: x3v@gmail.com
 
 ## Executive summary
 
-**Technical status: HEALTHY - no critical technical issues.** 20 URLs in sitemap, 4 articles published to date (4 this period), 4 topics queued. Search performance data is pending Google credentials setup (see Action items).
+**Technical status: HEALTHY - no critical technical issues.** 24 URLs in sitemap, 8 articles published to date (8 this period), 30 topics queued. Search performance data is pending Google credentials setup (see Action items).
 
 ## KPI snapshot
 
 | Metric | Value |
 |---|---|
-| Sitemap URLs | 20 |
-| Pages audited | 21 |
+| Sitemap URLs | 24 |
+| Pages audited | 25 |
 | Critical issues | 0 |
 | Warnings | 0 |
-| Articles published (total) | 4 |
-| Articles published (this period) | 4 |
-| Topics queued | 4 |
+| Articles published (total) | 8 |
+| Articles published (this period) | 8 |
+| Topics queued | 30 |
 
 ## Technical SEO health
 
-Full audit passes: 0 critical, 0 warnings across 21 pages (titles, descriptions, canonicals, H1s, schema, OG/Twitter tags, internal links, sitemap coverage).
+Full audit passes: 0 critical, 0 warnings across 25 pages (titles, descriptions, canonicals, H1s, schema, OG/Twitter tags, internal links, sitemap coverage).
 
 On-page canonical/OG/contact checks: nothing pending.
 
@@ -35,24 +35,28 @@ Not configured yet - no clicks/impressions/CTR/position data in this report. One
 - [2026-12-27] Technical SEO explained: a practical guide for business websites (`/blog/technical-seo-explained-a-guide-for-business-websites/`)
 - [2026-12-27] Digital marketing cost in Calicut: what goes into a custom quote (`/blog/digital-marketing-cost-in-calicut-explained/`)
 - [2026-12-27] How to choose a marketing partner in Calicut: questions to ask before you pay (`/blog/how-to-choose-a-marketing-partner-in-calicut/`)
+- [2026-12-28] Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter (`/blog/local-seo-calicut-shops-clinics-institutes/`)
+- [2026-12-28] Website development in Calicut: custom build vs template, honestly compared (`/blog/website-development-calicut-custom-vs-template/`)
+- [2026-12-28] Social media marketing for Calicut retailers: a rhythm that brings enquiries, not just likes (`/blog/social-media-marketing-calicut-retailers/`)
+- [2026-12-28] Performance marketing basics: set the goal and tracking before spending on ads (`/blog/performance-marketing-basics-calicut/`)
 
 Next in queue:
-- Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter [keyword: local SEO Calicut]
-- Website development in Calicut: custom build vs template, honestly compared [keyword: website development Calicut]
-- Social media marketing for Calicut retailers: a rhythm that brings enquiries, not just likes [keyword: social media marketing Calicut]
+- Google Business Profile checklist for Calicut shops [keyword: Google Business Profile Calicut]
+- How to get more Google reviews in Calicut (without fake reviews) [keyword: Google reviews Calicut]
+- Near-me searches in Kozhikode: what customers actually type [keyword: near me searches Kozhikode]
 
 ## Indexing
 
-- Sitemap: https://x3v.vercel.app/sitemap.xml (20 URLs), advertised in robots.txt.
+- Sitemap: https://x3v.vercel.app/sitemap.xml (24 URLs), advertised in robots.txt.
 - Publishing pipeline pings IndexNow and (when credentials exist) submits the sitemap via the Search Console API on every publish.
-- Weekly technical audit: Mondays 03:00 UTC. AI articles: Mondays + Thursdays (when OPENAI_API_KEY secret is set).
+- Weekly technical audit: Mondays 03:00 UTC. AI articles: Mondays-Saturdays (when OPENAI_API_KEY secret is set).
 
 ## Action items for next period
 
 1. Technical health is clean - maintain weekly audits and fix warnings as they appear.
 2. ACTION REQUIRED (one-time): configure GOOGLE_SERVICE_ACCOUNT_JSON + verify the GSC property, so monthly reports include real clicks/impressions/CTR/position. See seo-automation/README.md 'Google credentials'.
 3. Set ga4.measurementId in config.json to enable traffic/conversion tracking in reports.
-4. Publish next queued article(s) - 4 topic(s) in queue, next: 'Local SEO for Calicut shops, clinics and institutes: Google profile basics that matter'.
+4. Publish next queued article(s) - 30 topic(s) in queue, next: 'Google Business Profile checklist for Calicut shops'.
 
 ## Automation status
 
